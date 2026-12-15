@@ -3,8 +3,8 @@
 changelog_update = true
 # Create a GitHub release when a release is published.
 git_release_enable = true
-# Disable crates.io publish by default; set to true when CARGO_REGISTRY_TOKEN is configured.
-publish = false
+# Publish to crates.io when CARGO_REGISTRY_TOKEN is configured.
+publish = true
 
 [changelog]
 protect_breaking_commits = true
