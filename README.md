@@ -5,7 +5,7 @@
 ![Rust](https://img.shields.io/badge/rust-2021%20edition-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Prompts](https://img.shields.io/badge/prompts-10-6aa84f)
-![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF)
+[![CI](https://github.com/rs-sdk/termask/actions/workflows/ci.yml/badge.svg)](https://github.com/rs-sdk/termask/actions/workflows/ci.yml)
 
 `termask` is a low-level prompt toolkit for building terminal forms and input flows. It gives you a render-driven prompt engine, typed prompt state, and scripted input/output doubles for tests.
 
