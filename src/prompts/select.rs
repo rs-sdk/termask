@@ -10,7 +10,8 @@ use crate::validation::SharedValidate;
 
 use super::{default_input, default_output};
 
-/// Option shape required by [`SelectPrompt`], [`MultiSelectPrompt`], etc.
+/// Option shape required by [`SelectPrompt`],
+/// [`MultiSelectPrompt`](crate::prompts::multi_select::MultiSelectPrompt), etc.
 ///
 /// Options provide a `value` and an optional `disabled` flag, plus whatever
 /// fields the app's `render` reads (`label`, `hint`, ...). Implement this

@@ -914,7 +914,7 @@ where
         self.handle_abort();
     }
 
-    /// Assign `value` directly. Unlike [`Shared::set_value`] this does not
+    /// Assign `value` directly. Unlike `Shared::set_value` this does not
     /// emit a `'value'` event.
     pub fn set_value(&self, value: Option<T>) {
         self.inner.borrow_mut().shared.value = value;

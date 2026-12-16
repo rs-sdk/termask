@@ -4,6 +4,15 @@
 //!
 //! `abort()` is synchronous (sets the flag and wakes the prompt task); the
 //! prompt performs the cancel transition on its next poll.
+//!
+//! ```
+//! use termask::signal::AbortSignal;
+//!
+//! let signal = AbortSignal::new();
+//! assert!(!signal.aborted());
+//! signal.abort();
+//! assert!(signal.aborted());
+//! ```
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};

@@ -1,6 +1,21 @@
 // Copyright (c) KhulnaSoft, Ltd. All rights reserved.
 
 //! Global settings for prompt behavior.
+//!
+//! ```
+//! use std::collections::HashMap;
+//!
+//! use termask::settings::{is_action_key, update_settings, Action, TermaskSettings};
+//!
+//! let mut aliases = HashMap::new();
+//! aliases.insert("g".to_string(), Action::Up);
+//! update_settings(TermaskSettings {
+//!     aliases: Some(aliases),
+//!     ..TermaskSettings::default()
+//! });
+//!
+//! assert!(is_action_key(["g"], Action::Up));
+//! ```
 
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, OnceLock, RwLock};

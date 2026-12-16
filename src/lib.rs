@@ -2,9 +2,10 @@
 
 //! `termask` — an interactive terminal prompt toolkit.
 //!
-//! Basic usage:
+//! # Quick start
 //!
 //! ```no_run
+//! use futures::executor::block_on;
 //! use termask::prompts::text::{TextOptions, TextPrompt};
 //!
 //! # async fn demo() {
@@ -23,6 +24,117 @@
 //! let result = prompt.prompt().await;
 //! # }
 //! ```
+//!
+//! # Result model
+//!
+//! `prompt().await` resolves to:
+//!
+//! - `Ok(Some(value))` — submitted with a value.
+//! - `Ok(None)` — submitted with no value.
+//! - `Err(CANCEL)` — cancelled by the user or an abort signal.
+//!
+//! # Validation
+//!
+//! ```no_run
+//! use termask::prompts::text::{TextOptions, TextPrompt};
+//! use termask::validation::sync_validate;
+//!
+//! let prompt = TextPrompt::new(TextOptions {
+//!     render: Box::new(|ctx| {
+//!         let mut frame = format!("Name: {}", ctx.user_input_with_cursor());
+//!         if !ctx.error().is_empty() {
+//!             frame.push_str(&format!("\n{}", ctx.error()));
+//!         }
+//!         Some(frame)
+//!     }),
+//!     accessible: None,
+//!     initial_value: None,
+//!     initial_user_input: None,
+//!     validate: Some(sync_validate(|value: Option<String>| {
+//!         if value.as_deref().is_some_and(|v| !v.trim().is_empty()) {
+//!             None
+//!         } else {
+//!             Some("Name is required.".to_string())
+//!         }
+//!     })),
+//!     input: None,
+//!     output: None,
+//!     signal: None,
+//!     placeholder: None,
+//!     default_value: None,
+//! });
+//! ```
+//!
+//! # Headless testing
+//!
+//! ```
+//! use std::sync::Arc;
+//!
+//! use futures::executor::block_on;
+//! use termask::key::{Key, ScriptedInput};
+//! use termask::output::BufferOutput;
+//! use termask::prompts::text::{TextOptions, TextPrompt};
+//!
+//! let input = Arc::new(ScriptedInput::new());
+//! let output = Arc::new(BufferOutput::new());
+//! for ch in "Ada".chars() {
+//!     input.push_key(Key::ch(ch));
+//! }
+//! input.push_key(Key::named("return"));
+//! input.end();
+//!
+//! let prompt = TextPrompt::new(TextOptions {
+//!     render: Box::new(|ctx| Some(format!("Name: {}", ctx.user_input_with_cursor()))),
+//!     accessible: None,
+//!     initial_value: None,
+//!     initial_user_input: None,
+//!     validate: None,
+//!     input: Some(input),
+//!     output: Some(output.clone()),
+//!     signal: None,
+//!     placeholder: None,
+//!     default_value: None,
+//! });
+//!
+//! assert_eq!(block_on(prompt.prompt()), Ok(Some("Ada".to_string())));
+//! assert!(!output.buffer().is_empty());
+//! ```
+//!
+//! # Settings and events
+//!
+//! ```no_run
+//! use std::collections::HashMap;
+//!
+//! use termask::prompt::EventKind;
+//! use termask::prompts::text::{TextOptions, TextPrompt};
+//! use termask::settings::{update_settings, Action, TermaskSettings};
+//!
+//! let mut aliases = HashMap::new();
+//! aliases.insert("g".to_string(), Action::Up);
+//! update_settings(TermaskSettings {
+//!     aliases: Some(aliases),
+//!     ..TermaskSettings::default()
+//! });
+//!
+//! let prompt = TextPrompt::new(TextOptions {
+//!     render: Box::new(|ctx| Some(format!("Name: {}", ctx.user_input_with_cursor()))),
+//!     accessible: None,
+//!     initial_value: None,
+//!     initial_user_input: None,
+//!     validate: None,
+//!     input: None,
+//!     output: None,
+//!     signal: None,
+//!     placeholder: None,
+//!     default_value: None,
+//! });
+//! prompt.on(EventKind::Submit, |_| println!("submitted"));
+//! ```
+//!
+//! `prompt()` is `!Send`; use `futures::executor::block_on`, Tokio's
+//! `LocalSet`/`spawn_local`, or another single-threaded executor. See the
+//! [guides](https://github.com/rs-sdk/termask/tree/main/docs) for rendering,
+//! validation, accessibility, abort signals, executors, and headless testing.
 
 pub mod ansi;
 pub mod key;

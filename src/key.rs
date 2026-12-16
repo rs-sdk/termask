@@ -8,6 +8,14 @@
 //!
 //! [`KeyInput`] methods take `&self` (interior mutability) so a single input
 //! can be shared between the consumer and a reader thread via `Arc`.
+//!
+//! ```
+//! use termask::key::{Key, ScriptedInput};
+//!
+//! let input = ScriptedInput::new();
+//! input.push_key(Key::ch('x'));
+//! assert_eq!(input.len(), 1);
+//! ```
 
 use std::collections::VecDeque;
 use std::io;

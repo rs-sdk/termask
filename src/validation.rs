@@ -159,6 +159,22 @@ where
 }
 
 /// Build a [`SharedValidate`] from an async closure.
+///
+/// ```
+/// use futures::executor::block_on;
+/// use termask::validation::{async_validate, run_validation, ValidationOutcome};
+///
+/// let validate = async_validate(|value: Option<String>| async move {
+///     if value.as_deref() == Some("ok") {
+///         None
+///     } else {
+///         Some("expected ok".to_string())
+///     }
+/// });
+///
+/// let result = block_on(run_validation(&*validate, Some("ok".to_string())));
+/// assert_eq!(result, Ok(ValidationOutcome::Valid));
+/// ```
 pub fn async_validate<T, F, Fut, R>(f: F) -> SharedValidate<T>
 where
     T: Send + 'static,

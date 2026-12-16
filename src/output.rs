@@ -4,6 +4,14 @@
 //!
 //! Methods take `&self` (interior mutability) so outputs can be shared
 //! between the prompt loop and the input reader thread.
+//!
+//! ```
+//! use termask::output::{BufferOutput, Output};
+//!
+//! let output = BufferOutput::new();
+//! output.write("hello");
+//! assert_eq!(output.text(), "hello");
+//! ```
 
 use std::io::{self, Write};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};

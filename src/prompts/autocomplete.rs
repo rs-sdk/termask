@@ -100,7 +100,7 @@ pub struct AutocompleteOptions<V, O> {
     pub render: AutocompleteRender<V, O>,
     pub options: OptionSource<O>,
     /// When `options` is dynamic, this is used as-is (no default filter);
-    /// otherwise it defaults to [`default_filter`].
+    /// otherwise it defaults to `default_filter`.
     pub filter: Option<AutocompleteFilter<O>>,
     /// Multi-select mode.
     pub multiple: Option<bool>,
