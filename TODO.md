@@ -48,6 +48,7 @@
 - [x] Add public API migration guidance for breaking releases.
 - [x] Document a release verification checklist.
 - [x] Add a release dry-run or manually triggered release verification workflow.
-- [x] Verify that release automation has the required credentials and package credentials.
+- [x] Document required release secrets (`RELEASE_PLZ_TOKEN`, `CARGO_REGISTRY_TOKEN`) and add a workflow check that skips release jobs when they are absent.
+- [ ] Verify the configured secrets are valid and have the required permissions (release-plz PR creation; crates.io publish/yank). Requires a maintainer to confirm in repository settings or via a release-verification run.
 
 **Done when:** Releases are repeatable, reviewable, and rollback or recovery steps are documented.
