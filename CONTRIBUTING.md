@@ -10,6 +10,8 @@ Thanks for your interest in contributing.
 
 ## Development setup
 
+Requires Rust 1.82 or newer. CI runs with `--locked`, so keep `Cargo.lock` up to date when changing dependencies.
+
 ```sh
 # Format
 cargo fmt --all
@@ -37,6 +39,8 @@ cargo build --examples
 - `src/` — library code (prompt engine, prompt types, input/output, validation, utilities)
 - `tests/` — integration-style prompt tests and shared harness
 - `examples/` — runnable examples
+- `docs/` — user guides and public API coverage review
+- `CHANGELOG.md` / `RELEASE.md` — release notes policy and release checklist
 
 ## License
 

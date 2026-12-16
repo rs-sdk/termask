@@ -2,8 +2,12 @@
 name = "termask"
 version = "2.0.0"
 edition = "2021"
+rust-version = "1.82"
 license = "MIT"
 description = "Interactive terminal prompts for Rust"
+repository = "https://github.com/rs-sdk/termask"
+documentation = "https://docs.rs/termask"
+readme = "README.md"
 keywords = ["cli", "terminal", "prompt", "tui"]
 categories = ["command-line-interface"]
 

@@ -5,6 +5,7 @@
 ![Rust](https://img.shields.io/badge/rust-2021%20edition-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Prompts](https://img.shields.io/badge/prompts-10-6aa84f)
+![MSRV](https://img.shields.io/badge/MSRV-1.82-blue)
 [![CI](https://github.com/rs-sdk/termask/actions/workflows/ci.yml/badge.svg)](https://github.com/rs-sdk/termask/actions/workflows/ci.yml)
 
 `termask` is a low-level prompt toolkit for building terminal forms and input flows. It gives you a render-driven prompt engine, typed prompt state, and scripted input/output doubles for tests.
@@ -89,6 +90,18 @@ Runnable examples live in [`examples/`](examples/README.md):
 | `spinner` | custom spinner (intro/start/message/stop) | `cargo run --example spinner` |
 | `progress` | custom progress bar | `cargo run --example progress` |
 | `headless` | scripted input, no TTY required | `cargo run --example headless` |
+| `prompt_events` | prompt event subscription, headless | `cargo run --example prompt_events` |
+| `settings` | global settings and aliases | `cargo run --example settings` |
+
+## Guides
+
+- [Custom rendering](docs/custom-rendering.md)
+- [Validation](docs/validation.md) — sync, async, and Standard Schema validators
+- [Headless testing](docs/headless-testing.md) — `ScriptedInput` and `BufferOutput`
+- [Accessibility](docs/accessibility.md)
+- [Abort signals](docs/abort-signals.md)
+- [Async executors](docs/async-executors.md) — `block_on` and `spawn_local`
+- [Public API coverage](docs/api-coverage.md)
 
 ## Architecture
 
@@ -113,6 +126,12 @@ Core modules:
 - `signal` — `AbortSignal`.
 - `ansi` / `wrap` / `utils` — rendering and terminal helpers.
 
+## Supported platforms and MSRV
+
+`termask` supports Linux, macOS, and Windows on ANSI-compatible terminals. CI runs formatting, linting, tests, doctests, examples, and documentation builds on all three operating systems.
+
+The minimum supported Rust version is **1.82**. The MSRV may be raised in minor or major releases and will be noted in the changelog and release notes; patch releases keep the existing MSRV. If you need a newer Rust version, check the crate's `rust-version` field or the [release notes](CHANGELOG.md).
+
 ## Development
 
 ```sh
@@ -121,6 +140,8 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 cargo build --examples
 ```
+
+See [RELEASE.md](RELEASE.md) for the release checklist, changelog policy, migration guidance, and rollback steps.
 
 ## License
 
