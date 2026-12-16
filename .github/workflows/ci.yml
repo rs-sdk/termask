@@ -13,13 +13,17 @@ env:
 
 jobs:
   check:
-    name: fmt / clippy / test
-    runs-on: ubuntu-latest
+    name: fmt / clippy / test (${{ matrix.os }}, stable)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Install Rust
+      - name: Install stable Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -31,16 +35,55 @@ jobs:
         run: cargo fmt --all -- --check
 
       - name: Clippy
-        run: cargo clippy --all-targets --all-features -- -D warnings
+        run: cargo clippy --all-targets --all-features --locked -- -D warnings
 
       - name: Tests
-        run: cargo test --all-features
+        run: cargo test --all-features --locked
 
       - name: Doctests
-        run: cargo test --doc --all-features
+        run: cargo test --doc --all-features --locked
 
       - name: Build examples
-        run: cargo build --examples
+        run: cargo build --examples --locked
 
       - name: Docs
-        run: cargo doc --no-deps --all-features
+        run: cargo doc --no-deps --all-features --locked
+
+  msrv:
+    name: MSRV ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Rust 1.82.0
+        uses: dtolnay/rust-toolchain@1.82.0
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Test MSRV
+        run: cargo test --all-features --locked
+
+      - name: Build examples on MSRV
+        run: cargo build --examples --locked
+
+  package:
+    name: crates.io package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Package check
+        run: cargo package --allow-dirty --locked
